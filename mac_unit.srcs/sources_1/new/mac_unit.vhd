@@ -1,3 +1,5 @@
+-- AI code review and minor fixes
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
@@ -29,9 +31,8 @@ component kogge_stone_64bit is
            cout : out STD_LOGIC);
 end component;
 
-signal ACCH, ACCL: std_logic_vector (31 downto 0) := x"00000000";
-
-signal CBREAK: std_logic_vector(127 downto 0);
+signal ACCH, ACCL: std_logic_vector (31 downto 0) := (others => '0');
+signal CBREAK: std_logic_vector(127 downto 0) := (others => '0');
 
 -- intermediary signals
 signal mul_result: std_logic_vector(63 downto 0);

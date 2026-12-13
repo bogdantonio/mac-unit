@@ -25,18 +25,17 @@ begin
 clk <= not clk after T;
 
 A <= x"00000005",
-         x"0000FF00" after 4*T,
-         x"00FF0121" after 8*T,
-         x"00000000" after 12*T,
-         x"01BD2211" after 16*T;
+     x"0000FF00" after 4*T,
+     x"00FF0121" after 8*T,
+     x"00000000" after 12*T,
+     x"01BD2211" after 16*T;
 
-    B <= x"0000000A",
-         x"00000001" after 4*T,
-         x"432FA2E0" after 8*T,
-         x"FFFF00AA" after 12*T,
-         x"00000002" after 16*T;
+B <= x"0000000A",
+     x"00000001" after 4*T,
+     x"432FA2E0" after 8*T,
+     x"FFFF00AA" after 12*T,
+     x"00000002" after 16*T;
          
 uut: mac_system port map (clk => clk, A => A, B => B, result => result);
-
 
 end Behavioral;

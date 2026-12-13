@@ -24,7 +24,7 @@ begin
 uut: kogge_stone_16bit port map (x => x, y => y, cin => cin, s => s, cout => cout);
 
 x <= x"0001", x"0011" after T, x"015f" after 2*T, x"f000" after 3*T, x"1dd1" after 4*T;
-y <= x"11f1", x"0011" after 1.5*T, x"0ea1" after 2.5*T, x"0001" after 3.5*T, x"ba10" after 4.5*T;
+y <= x"11f1", x"0011" after 1.5*T, x"0ea1" after 2.5*T, x"0001" after 3.5*T, x"0000" after 4.5*T;
 cin <= '0', '1' after 3*T;
 
 end Behavioral;

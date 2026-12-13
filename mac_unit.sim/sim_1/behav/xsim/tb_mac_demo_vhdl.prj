@@ -1,0 +1,24 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../mac_unit.srcs/sources_1/new/utils.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/rom_data.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/ROM.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/addresser.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/bank.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/control_demo.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/control_unit.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/dadda_16bit.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/dadda_32bit.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/demonstrator.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/full_adder.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/half_adder.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/kogge_stone_16bit.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/kogge_stone_32bit.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/kogge_stone_64bit.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/mac_demo.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/mac_system.vhd" \
+"../../../../mac_unit.srcs/sources_1/new/mac_unit.vhd" \
+"../../../../mac_unit.srcs/sim_1/new/tb_mac_demo.vhd" \
+
+# Do not sort compile order
+nosort
