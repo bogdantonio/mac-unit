@@ -1,0 +1,105 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Mon Dec 14 21:15:40 2026
+| Host         : DESKTOP-POMJBTA running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file gmm_basys3_control_sets_placed.rpt
+| Design       : gmm_basys3
+| Device       : xc7a35t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    27 |
+|    Minimum number of control sets                        |    27 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    46 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    27 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     0 |
+| >= 6 to < 8        |     5 |
+| >= 8 to < 10       |     1 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    20 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              84 |           22 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |              20 |            7 |
+| Yes          | No                    | No                     |            1250 |          387 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |               0 |            0 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------+---------------------------------------------------------+-------------------------+------------------+----------------+--------------+
+|  Clock Signal  |                      Enable Signal                      |     Set/Reset Signal    | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------+---------------------------------------------------------+-------------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG | MPG1/p_0_in__0                                          |                         |                1 |              2 |         2.00 |
+|  clk_IBUF_BUFG |                                                         | GMM1/ctrl/SR[0]         |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG |                                                         | MPG1/start_en           |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | GMM1/ctrl/bank_mem_reg[2]0                              |                         |                1 |              6 |         6.00 |
+|  clk_IBUF_BUFG | GMM1/ctrl/bank_mem_reg[2]0_0                            |                         |                1 |              6 |         6.00 |
+|  clk_IBUF_BUFG | GMM1/ctrl/bank_mem_reg[2]0_1                            |                         |                1 |              6 |         6.00 |
+|  clk_IBUF_BUFG |                                                         | GMM1/ctrl/load_index[0] |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | GMM1/ctrl/op_shift                                      |                         |                5 |             27 |         5.40 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[2].macxy/ctrl/E[0]       |                         |               24 |             64 |         2.67 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[0].macxy/ctrl/E[0]       |                         |               23 |             64 |         2.78 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[1].macxy/ctrl/E[0]       |                         |               21 |             64 |         3.05 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[2].macxy/ctrl/E[0]       |                         |               24 |             64 |         2.67 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[0].macxy/ctrl/E[0]       |                         |               24 |             64 |         2.67 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[1].macxy/ctrl/E[0]       |                         |               22 |             64 |         2.91 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[0].macxy/ctrl/E[0]       |                         |               20 |             64 |         3.20 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[2].macxy/ctrl/E[0]       |                         |               28 |             64 |         2.29 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[1].macxy/ctrl/E[0]       |                         |               23 |             64 |         2.78 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[1].macxy/ctrl/cu_buffer1 |                         |               19 |             69 |         3.63 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[0].macxy/ctrl/cu_buffer1 |                         |               20 |             69 |         3.45 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[2].macxy/ctrl/cu_buffer1 |                         |               20 |             69 |         3.45 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[2].macxy/ctrl/cu_buffer1 |                         |               18 |             70 |         3.89 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[0].macxy/ctrl/cu_buffer1 |                         |               17 |             70 |         4.12 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[2].macxy/ctrl/cu_buffer1 |                         |               16 |             70 |         4.38 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[0].macxy/ctrl/cu_buffer1 |                         |               18 |             70 |         3.89 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[1].macxy/ctrl/cu_buffer1 |                         |               21 |             70 |         3.33 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[1].macxy/ctrl/cu_buffer1 |                         |               20 |             70 |         3.50 |
+|  clk_IBUF_BUFG |                                                         |                         |               22 |             84 |         3.82 |
++----------------+---------------------------------------------------------+-------------------------+------------------+----------------+--------------+
+
+

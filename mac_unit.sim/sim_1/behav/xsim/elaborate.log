@@ -1,7 +1,7 @@
 Vivado Simulator v2026.1
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: C:/amd_software/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_mac_demo_behav xil_defaultlib.tb_mac_demo -log elaborate.log 
+Running: C:/amd_software/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_gmm_8x8_behav xil_defaultlib.tb_gmm_8x8 -log elaborate.log 
 INFO: [XSIM 43-3493] Using 2 slave threads.
 Starting static elaboration
 Completed static elaboration
@@ -14,9 +14,8 @@ Compiling package ieee.std_logic_1164
 Compiling package ieee.numeric_std
 Compiling package xil_defaultlib.utils
 Compiling package xil_defaultlib.rom_data
-Compiling architecture behavioral of entity xil_defaultlib.control_demo [\control_demo(n=3)\]
-Compiling architecture behavioral of entity xil_defaultlib.addresser [\addresser(n=3)\]
-Compiling architecture behavioral of entity xil_defaultlib.bank [\bank(n=3)\]
+Compiling architecture behavioral of entity xil_defaultlib.addresser [\addresser(n=8)\]
+Compiling architecture behavioral of entity xil_defaultlib.bank [\bank(n=8)\]
 Compiling architecture behavioral of entity xil_defaultlib.half_adder [half_adder_default]
 Compiling architecture behavioral of entity xil_defaultlib.full_adder [full_adder_default]
 Compiling architecture behavioral of entity xil_defaultlib.kogge_stone_16bit [kogge_stone_16bit_default]
@@ -24,11 +23,12 @@ Compiling architecture behavioral of entity xil_defaultlib.kogge_stone_32bit [ko
 Compiling architecture behavioral of entity xil_defaultlib.dadda_16bit [dadda_16bit_default]
 Compiling architecture behavioral of entity xil_defaultlib.dadda_32bit [dadda_32bit_default]
 Compiling architecture behavioral of entity xil_defaultlib.kogge_stone_64bit [kogge_stone_64bit_default]
-Compiling architecture behavioral of entity xil_defaultlib.mac_unit [mac_unit_default]
-Compiling architecture behavioral of entity xil_defaultlib.control_unit [control_unit_default]
-Compiling architecture behavioral of entity xil_defaultlib.mac_system [mac_system_default]
-Compiling architecture behavioral of entity xil_defaultlib.ROM [\ROM(n=3,test_case=identity_case...]
-Compiling architecture behavioral of entity xil_defaultlib.demonstrator [\demonstrator(n=3,test_case=iden...]
-Compiling architecture behavioral of entity xil_defaultlib.mac_demo [\mac_demo(n=3,test_case=identity...]
-Compiling architecture behavioral of entity xil_defaultlib.tb_mac_demo
-Built simulation snapshot tb_mac_demo_behav
+Compiling architecture behavioral of entity xil_defaultlib.mac_data_path [mac_data_path_default]
+Compiling architecture behavioral of entity xil_defaultlib.mac_control [mac_control_default]
+Compiling architecture behavioral of entity xil_defaultlib.MAC [mac_default]
+Compiling architecture behavioral of entity xil_defaultlib.ROM [\ROM(n=8,test_case=inverse_case)...]
+Compiling architecture behavioral of entity xil_defaultlib.gmm_data_path [\gmm_data_path(n=8,test_case=inv...]
+Compiling architecture behavioral of entity xil_defaultlib.gmm_control [\gmm_control(n=8)\]
+Compiling architecture behavioral of entity xil_defaultlib.GMM [\GMM(n=8,test_case=inverse_case)...]
+Compiling architecture behavioral of entity xil_defaultlib.tb_gmm_8x8
+Built simulation snapshot tb_gmm_8x8_behav

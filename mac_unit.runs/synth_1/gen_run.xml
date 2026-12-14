@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1797196128">
-  <File Type="PA-TCL" Name="MM_b3.tcl"/>
-  <File Type="REPORTS-TCL" Name="MM_b3_reports.tcl"/>
-  <File Type="RDS-RDS" Name="MM_b3.vds"/>
-  <File Type="RDS-PROPCONSTRS" Name="MM_b3_drc_synth.rpt"/>
-  <File Type="RDS-UTIL" Name="MM_b3_utilization_synth.rpt"/>
-  <File Type="RDS-UTIL-PB" Name="MM_b3_utilization_synth.pb"/>
-  <File Type="RDS-DCP" Name="MM_b3.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="MM_b3_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="MM_b3_timing_summary_synth.pb"/>
+<GenRun Id="synth_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1797275627">
+  <File Type="PA-TCL" Name="gmm_basys3.tcl"/>
+  <File Type="REPORTS-TCL" Name="gmm_basys3_reports.tcl"/>
+  <File Type="RDS-RDS" Name="gmm_basys3.vds"/>
+  <File Type="RDS-PROPCONSTRS" Name="gmm_basys3_drc_synth.rpt"/>
+  <File Type="RDS-UTIL" Name="gmm_basys3_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="gmm_basys3_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="gmm_basys3.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="gmm_basys3_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="gmm_basys3_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/utils.vhd">
@@ -17,13 +17,25 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/MPG.vhd">
+    <File Path="$PSRCDIR/sources_1/new/rom_data.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/rom_data.vhd">
+    <File Path="$PSRCDIR/sources_1/new/GMM.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/MAC.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/MPG.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -53,18 +65,6 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/control_demo.vhd">
-      <FileInfo>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PSRCDIR/sources_1/new/control_unit.vhd">
-      <FileInfo>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
     <File Path="$PSRCDIR/sources_1/new/dadda_16bit.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -77,13 +77,19 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/demonstrator.vhd">
+    <File Path="$PSRCDIR/sources_1/new/full_adder.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/full_adder.vhd">
+    <File Path="$PSRCDIR/sources_1/new/gmm_control.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/gmm_data_path.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -113,25 +119,19 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/mac_demo.vhd">
+    <File Path="$PSRCDIR/sources_1/new/mac_control.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/mac_system.vhd">
+    <File Path="$PSRCDIR/sources_1/new/mac_data_path.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/mac_unit.vhd">
-      <FileInfo>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PSRCDIR/sources_1/new/MM_b3.vhd">
+    <File Path="$PSRCDIR/sources_1/new/gmm_basys3.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -139,7 +139,7 @@
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="MM_b3"/>
+      <Option Name="TopModule" Val="gmm_basys3"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">

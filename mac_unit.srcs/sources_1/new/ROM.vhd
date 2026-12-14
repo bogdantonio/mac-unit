@@ -2,50 +2,32 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
-use work.utils.log2; -- import the function from the package
+use work.utils.log2;
 use work.rom_data.all;
 
 entity ROM is
     generic (
         n: positive := 16;
         test_case : rom_test_case := SIMPLE_CASE
-        );
+    );
     port ( 
         clk : in std_logic;
         rc_addr : in STD_LOGIC_VECTOR (log2(n)-1 downto 0); -- row/column address
         row_data : out STD_LOGIC_VECTOR (32*n-1 downto 0);
         col_data : out STD_LOGIC_VECTOR (32*n-1 downto 0)
-           );
+    );
 end ROM;
 
 architecture Behavioral of ROM is
 
 type mem is array (2*n-1 downto 0) of std_logic_vector (32*n-1 downto 0);
 
-function init_rom2 return mem is
-    variable contents : mem := (others => (others => '0'));
-begin
-    if n = 3 then
-
-        -- Rows of matrix A
-        contents(0) := x"000000000000000200000001"; -- 1, 2, 0
-        contents(1) := x"000000000000000400000003"; -- 3, 4, 0
-        contents(2) := x"000000000000000600000005"; -- 5, 6, 0
-
-        -- Columns of matrix B
-        contents(3) := x"000000000000000400000001"; -- 1, 4, 0
-        contents(4) := x"000000000000000500000002"; -- 2, 5, 0
-        contents(5) := x"000000000000000600000003"; -- 3, 6, 0
-
-    end if;
-
-    return contents;
-end function;
-
 function init_rom return mem is
     variable contents : mem := (others => (others => '0'));
     
     variable data3 : rom3 := (others => (others => '0'));
+    variable data4 : rom4 := (others => (others => '0'));
+    variable data8 : rom8 := (others => (others => '0'));
     variable data16 : rom16 := (others => (others => '0'));
 begin
     if n = 3 then
@@ -63,6 +45,36 @@ begin
         for i in 0 to 5 loop
             contents(i) := data3(i);
         end loop;
+    elsif n = 4 then
+        case test_case is
+            when NULL_CASE => 
+                data4 := rom4_null;
+            when IDENTITY_CASE => 
+                data4 := rom4_identity;
+            when INVERSE_CASE => 
+                data4 := rom4_inverse;
+            when SIMPLE_CASE => 
+                data4 := rom4_simple;
+        end case;
+    
+        for i in 0 to 7 loop
+            contents(i) := data4(i);
+        end loop;
+    elsif n = 8 then
+        case test_case is
+            when NULL_CASE => 
+                data8 := rom8_null;
+            when IDENTITY_CASE => 
+                data8 := rom8_identity;
+            when INVERSE_CASE => 
+                data8 := rom8_inverse;
+            when SIMPLE_CASE => 
+                data8 := rom8_simple;
+        end case;
+    
+        for i in 0 to 15 loop
+            contents(i) := data8(i);
+        end loop;     
     elsif n = 16 then
         case test_case is
             when NULL_CASE => 
@@ -83,7 +95,7 @@ begin
     return contents;
 end function;
 
-constant rom_mem: mem := init_rom2;
+constant rom_mem: mem := init_rom;
 
 begin
 
