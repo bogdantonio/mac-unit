@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Mon Dec 14 21:15:03 2026
+| Date         : Sat Dec 19 12:22:18 2026
 | Host         : DESKTOP-POMJBTA running 64-bit major release  (build 9200)
 | Command      : report_utilization -file gmm_basys3_utilization_synth.rpt -pb gmm_basys3_utilization_synth.pb
 | Design       : gmm_basys3
@@ -31,15 +31,15 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*             | 1204 |     0 |          0 |     20800 |  5.79 |
-|   LUT as Logic          | 1204 |     0 |          0 |     20800 |  5.79 |
+| Slice LUTs*             | 1220 |     0 |          0 |     20800 |  5.87 |
+|   LUT as Logic          | 1220 |     0 |          0 |     20800 |  5.87 |
 |   LUT as Memory         |    0 |     0 |          0 |      9600 |  0.00 |
-| Slice Registers         | 1354 |     0 |          0 |     41600 |  3.25 |
-|   Register as Flip Flop | 1354 |     0 |          0 |     41600 |  3.25 |
+| Slice Registers         | 1393 |     0 |          0 |     41600 |  3.35 |
+|   Register as Flip Flop | 1393 |     0 |          0 |     41600 |  3.35 |
 |   Register as Latch     |    0 |     0 |          0 |     41600 |  0.00 |
 | F7 Muxes                |   32 |     0 |          0 |     16300 |  0.20 |
 | F8 Muxes                |    0 |     0 |          0 |      8150 |  0.00 |
-| Unique Control Sets     |   27 |       |          0 |      8150 |  0.33 |
+| Unique Control Sets     |   26 |       |          0 |      8150 |  0.32 |
 +-------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 Warning! LUT value is adjusted to account for LUT combining.
@@ -62,7 +62,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
 | 0     |          Yes |         Set |            - |
-| 1354  |          Yes |       Reset |            - |
+| 1393  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -154,12 +154,12 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     | 1354 |        Flop & Latch |
-| LUT6     |  509 |                 LUT |
-| LUT5     |  373 |                 LUT |
-| LUT4     |  252 |                 LUT |
-| LUT2     |  208 |                 LUT |
-| LUT3     |  150 |                 LUT |
+| FDRE     | 1393 |        Flop & Latch |
+| LUT6     |  518 |                 LUT |
+| LUT5     |  382 |                 LUT |
+| LUT4     |  263 |                 LUT |
+| LUT2     |  205 |                 LUT |
+| LUT3     |  138 |                 LUT |
 | MUXF7    |   32 |               MuxFx |
 | OBUF     |   27 |                  IO |
 | CARRY4   |    8 |          CarryLogic |

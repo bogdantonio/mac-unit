@@ -64,9 +64,9 @@ component bank is
            rc_op : out STD_LOGIC_VECTOR (31 downto 0));
 end component;
 
--- row and column input operator for the MAC array
-type operator_array is array (n-1 downto 0) of std_logic_vector(31 downto 0);
-signal row_ops, col_ops: operator_array := (others => (others => '0'));
+-- row and column input operands for the MAC array
+type operand_array is array (n-1 downto 0) of std_logic_vector(31 downto 0);
+signal row_ops, col_ops: operand_array := (others => (others => '0'));
 
 -- the transfer registers
 type register_matrix is array (n-1 downto 0, n-1 downto 0) of std_logic_vector(31 downto 0);

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date             : Mon Dec 14 21:16:06 2026
+| Date             : Sat Dec 19 12:23:23 2026
 | Host             : DESKTOP-POMJBTA running 64-bit major release  (build 9200)
 | Command          : report_power -file gmm_basys3_power_routed.rpt -pb gmm_basys3_power_summary_routed.pb -rpx gmm_basys3_power_routed.rpx
 | Design           : gmm_basys3
@@ -53,13 +53,13 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.008 |        3 |       --- |             --- |
-| Slice Logic    |     0.004 |     2941 |       --- |             --- |
-|   LUT as Logic |     0.003 |     1199 |     20800 |            5.76 |
-|   Register     |    <0.001 |     1354 |     41600 |            3.25 |
+| Slice Logic    |     0.004 |     2999 |       --- |             --- |
+|   LUT as Logic |     0.003 |     1213 |     20800 |            5.83 |
+|   Register     |    <0.001 |     1393 |     41600 |            3.35 |
 |   CARRY4       |    <0.001 |        8 |      8150 |            0.10 |
 |   F7/F8 Muxes  |    <0.001 |       32 |     32600 |            0.10 |
-|   Others       |     0.000 |       53 |       --- |             --- |
-| Signals        |     0.004 |     2183 |       --- |             --- |
+|   Others       |     0.000 |       58 |       --- |             --- |
+| Signals        |     0.004 |     2237 |       --- |             --- |
 | I/O            |     0.007 |       30 |       106 |           28.30 |
 | Static Power   |     0.072 |          |           |                 |
 | Total          |     0.095 |          |           |                 |
@@ -72,7 +72,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.026 |       0.016 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.025 |       0.016 |      0.010 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.013 |       0.000 |      0.013 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.003 |       0.002 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -142,13 +142,13 @@ Table of Contents
 | Name                                  | Power (W) |
 +---------------------------------------+-----------+
 | gmm_basys3                            |     0.023 |
-|   GMM1                                |     0.016 |
-|     dp                                |     0.015 |
+|   GMM1                                |     0.015 |
+|     dp                                |     0.014 |
 |       mac_outer[0].mac_inner[0].macxy |     0.001 |
 |       mac_outer[0].mac_inner[1].macxy |     0.001 |
 |       mac_outer[0].mac_inner[2].macxy |     0.002 |
 |       mac_outer[1].mac_inner[0].macxy |     0.002 |
-|       mac_outer[1].mac_inner[1].macxy |     0.002 |
+|       mac_outer[1].mac_inner[1].macxy |     0.001 |
 |       mac_outer[1].mac_inner[2].macxy |     0.001 |
 |       mac_outer[2].mac_inner[0].macxy |     0.001 |
 |       mac_outer[2].mac_inner[1].macxy |     0.002 |

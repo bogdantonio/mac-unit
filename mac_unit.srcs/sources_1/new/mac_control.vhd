@@ -11,7 +11,7 @@ end mac_control;
 
 architecture Behavioral of mac_control is
 
-type states is (IDLE, S_LOAD_MUL, S_ADD);
+type states is (IDLE, LOAD_MUL, ADD);
 signal current_state, next_state: states := IDLE;
 
 begin
@@ -32,14 +32,14 @@ begin
     case current_state is
         when IDLE =>
             if start = '1' then
-                next_state <= S_LOAD_MUL;
+                next_state <= LOAD_MUL;
             end if;
-        when S_LOAD_MUL =>
+        when LOAD_MUL =>
             cbreak_wr <= '1';
-            next_state <= S_ADD;
-        when S_ADD =>
+            next_state <= ADD;
+        when ADD =>
             acc_wr <= '1';
-            next_state <= S_LOAD_MUL;
+            next_state <= LOAD_MUL;
     end case;
 end process;
 

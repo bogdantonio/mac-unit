@@ -1,5 +1,3 @@
--- I manually wrote only the first 2 layers of the dadda multiplier, rest is ai, cause god damn ... 
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 

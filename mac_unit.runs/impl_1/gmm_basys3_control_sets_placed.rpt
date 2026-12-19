@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Mon Dec 14 21:15:40 2026
+| Date         : Sat Dec 19 12:22:56 2026
 | Host         : DESKTOP-POMJBTA running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file gmm_basys3_control_sets_placed.rpt
 | Design       : gmm_basys3
@@ -23,11 +23,11 @@ Table of Contents
 +----------------------------------------------------------+-------+
 |                          Status                          | Count |
 +----------------------------------------------------------+-------+
-| Total control sets                                       |    27 |
-|    Minimum number of control sets                        |    27 |
+| Total control sets                                       |    26 |
+|    Minimum number of control sets                        |    26 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
-| Unused register locations in slices containing registers |    46 |
+| Unused register locations in slices containing registers |    55 |
 +----------------------------------------------------------+-------+
 * Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
 ** Run report_qor_suggestions for automated merging and remapping suggestions
@@ -39,11 +39,11 @@ Table of Contents
 +--------------------+-------+
 |       Fanout       | Count |
 +--------------------+-------+
-| Total control sets |    27 |
+| Total control sets |    26 |
 | >= 0 to < 4        |     1 |
 | >= 4 to < 6        |     0 |
-| >= 6 to < 8        |     5 |
-| >= 8 to < 10       |     1 |
+| >= 6 to < 8        |     1 |
+| >= 8 to < 10       |     4 |
 | >= 10 to < 12      |     0 |
 | >= 12 to < 14      |     0 |
 | >= 14 to < 16      |     0 |
@@ -58,10 +58,10 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              84 |           22 |
+| No           | No                    | No                     |              99 |           26 |
 | No           | No                    | Yes                    |               0 |            0 |
-| No           | Yes                   | No                     |              20 |            7 |
-| Yes          | No                    | No                     |            1250 |          387 |
+| No           | Yes                   | No                     |              14 |            6 |
+| Yes          | No                    | No                     |            1280 |          378 |
 | Yes          | No                    | Yes                    |               0 |            0 |
 | Yes          | Yes                   | No                     |               0 |            0 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
@@ -70,36 +70,35 @@ Table of Contents
 4. Detailed Control Set Information
 -----------------------------------
 
-+----------------+---------------------------------------------------------+-------------------------+------------------+----------------+--------------+
-|  Clock Signal  |                      Enable Signal                      |     Set/Reset Signal    | Slice Load Count | Bel Load Count | Bels / Slice |
-+----------------+---------------------------------------------------------+-------------------------+------------------+----------------+--------------+
-|  clk_IBUF_BUFG | MPG1/p_0_in__0                                          |                         |                1 |              2 |         2.00 |
-|  clk_IBUF_BUFG |                                                         | GMM1/ctrl/SR[0]         |                2 |              6 |         3.00 |
-|  clk_IBUF_BUFG |                                                         | MPG1/start_en           |                2 |              6 |         3.00 |
-|  clk_IBUF_BUFG | GMM1/ctrl/bank_mem_reg[2]0                              |                         |                1 |              6 |         6.00 |
-|  clk_IBUF_BUFG | GMM1/ctrl/bank_mem_reg[2]0_0                            |                         |                1 |              6 |         6.00 |
-|  clk_IBUF_BUFG | GMM1/ctrl/bank_mem_reg[2]0_1                            |                         |                1 |              6 |         6.00 |
-|  clk_IBUF_BUFG |                                                         | GMM1/ctrl/load_index[0] |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | GMM1/ctrl/op_shift                                      |                         |                5 |             27 |         5.40 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[2].macxy/ctrl/E[0]       |                         |               24 |             64 |         2.67 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[0].macxy/ctrl/E[0]       |                         |               23 |             64 |         2.78 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[1].macxy/ctrl/E[0]       |                         |               21 |             64 |         3.05 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[2].macxy/ctrl/E[0]       |                         |               24 |             64 |         2.67 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[0].macxy/ctrl/E[0]       |                         |               24 |             64 |         2.67 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[1].macxy/ctrl/E[0]       |                         |               22 |             64 |         2.91 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[0].macxy/ctrl/E[0]       |                         |               20 |             64 |         3.20 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[2].macxy/ctrl/E[0]       |                         |               28 |             64 |         2.29 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[1].macxy/ctrl/E[0]       |                         |               23 |             64 |         2.78 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[1].macxy/ctrl/cu_buffer1 |                         |               19 |             69 |         3.63 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[0].macxy/ctrl/cu_buffer1 |                         |               20 |             69 |         3.45 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[2].macxy/ctrl/cu_buffer1 |                         |               20 |             69 |         3.45 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[2].macxy/ctrl/cu_buffer1 |                         |               18 |             70 |         3.89 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[0].macxy/ctrl/cu_buffer1 |                         |               17 |             70 |         4.12 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[2].macxy/ctrl/cu_buffer1 |                         |               16 |             70 |         4.38 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[0].macxy/ctrl/cu_buffer1 |                         |               18 |             70 |         3.89 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[1].macxy/ctrl/cu_buffer1 |                         |               21 |             70 |         3.33 |
-|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[1].macxy/ctrl/cu_buffer1 |                         |               20 |             70 |         3.50 |
-|  clk_IBUF_BUFG |                                                         |                         |               22 |             84 |         3.82 |
-+----------------+---------------------------------------------------------+-------------------------+------------------+----------------+--------------+
++----------------+--------------------------------------------------------+-------------------------+------------------+----------------+--------------+
+|  Clock Signal  |                      Enable Signal                     |     Set/Reset Signal    | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------+--------------------------------------------------------+-------------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG | MPG1/p_0_in__0                                         |                         |                2 |              2 |         1.00 |
+|  clk_IBUF_BUFG |                                                        | MPG1/start_en           |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG |                                                        | GMM1/ctrl/load_index[0] |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | GMM1/ctrl/bank_reg[2]0_0                               |                         |                2 |              9 |         4.50 |
+|  clk_IBUF_BUFG | GMM1/ctrl/bank_reg[2]0_1                               |                         |                2 |              9 |         4.50 |
+|  clk_IBUF_BUFG | GMM1/ctrl/bank_reg[2]0                                 |                         |                2 |              9 |         4.50 |
+|  clk_IBUF_BUFG | GMM1/ctrl/op_shift                                     |                         |                7 |             45 |         6.43 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[2].macxy/ctrl/E[0]      |                         |               24 |             64 |         2.67 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[1].macxy/ctrl/E[0]      |                         |               20 |             64 |         3.20 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[2].macxy/ctrl/E[0]      |                         |               22 |             64 |         2.91 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[0].macxy/ctrl/E[0]      |                         |               23 |             64 |         2.78 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[1].macxy/ctrl/E[0]      |                         |               23 |             64 |         2.78 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[0].macxy/ctrl/E[0]      |                         |               21 |             64 |         3.05 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[0].macxy/ctrl/E[0]      |                         |               23 |             64 |         2.78 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[1].macxy/ctrl/E[0]      |                         |               26 |             64 |         2.46 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[2].macxy/ctrl/E[0]      |                         |               26 |             64 |         2.46 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[2].macxy/ctrl/cbreak_wr |                         |               16 |             70 |         4.38 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[1].macxy/ctrl/cbreak_wr |                         |               16 |             70 |         4.38 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[2].macxy/ctrl/cbreak_wr |                         |               15 |             70 |         4.67 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[0].macxy/ctrl/cbreak_wr |                         |               18 |             70 |         3.89 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[2].mac_inner[1].macxy/ctrl/cbreak_wr |                         |               21 |             70 |         3.33 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[0].mac_inner[0].macxy/ctrl/cbreak_wr |                         |               21 |             70 |         3.33 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[0].macxy/ctrl/cbreak_wr |                         |               15 |             70 |         4.67 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[1].macxy/ctrl/cbreak_wr |                         |               15 |             70 |         4.67 |
+|  clk_IBUF_BUFG | GMM1/dp/mac_outer[1].mac_inner[2].macxy/ctrl/cbreak_wr |                         |               18 |             70 |         3.89 |
+|  clk_IBUF_BUFG |                                                        |                         |               26 |             99 |         3.81 |
++----------------+--------------------------------------------------------+-------------------------+------------------+----------------+--------------+
 
 
