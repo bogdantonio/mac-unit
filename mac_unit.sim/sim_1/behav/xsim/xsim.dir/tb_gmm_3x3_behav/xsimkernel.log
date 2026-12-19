@@ -1,7 +1,0 @@
-Running: xsim.dir/tb_gmm_3x3_behav/xsimk.exe -simmode gui -wdb tb_gmm_3x3_behav.wdb -simrunnum 0 -socket 51771
-Design successfully loaded
-Design Loading Memory Usage: 38848 KB (Peak: 38848 KB)
-Design Loading CPU Usage: 109 ms
-Simulation completed
-Simulation Memory Usage: 45012 KB (Peak: 45012 KB)
-Simulation CPU Usage: 171 ms

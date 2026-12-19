@@ -11,7 +11,7 @@ entity bank is
            load: in std_logic;
            read: in std_logic;
            rc_data : in STD_LOGIC_VECTOR (32*n-1 downto 0);
-           op_addr : in STD_LOGIC_VECTOR (log2(n)-1 downto 0); -- operator address
+           op_addr : in STD_LOGIC_VECTOR (log2(n)-1 downto 0);
            rc_op : out STD_LOGIC_VECTOR (31 downto 0)           
            );
 end bank;
@@ -19,7 +19,7 @@ end bank;
 architecture Behavioral of bank is
 
 type mem is array (n-1 downto 0) of std_logic_vector(31 downto 0);
-signal bank_mem: mem := (others => (others => '0'));
+signal bank: mem := (others => (others => '0'));
 
 begin
 
@@ -28,11 +28,11 @@ begin
     if rising_edge (clk) then
         if en = '1' and load = '1' then 
             for i in 0 to n-1 loop
-                bank_mem(i) <= rc_data(32*(i+1)-1 downto 32*i);
+                bank(i) <= rc_data(32*(i+1)-1 downto 32*i);
             end loop;
             rc_op <= (others => '0');
         elsif en = '1' and read = '1' then
-            rc_op <= bank_mem(TO_INTEGER (unsigned(op_addr)));
+            rc_op <= bank(TO_INTEGER (unsigned(op_addr)));
         else     
             rc_op <= (others => '0');
         end if;                     

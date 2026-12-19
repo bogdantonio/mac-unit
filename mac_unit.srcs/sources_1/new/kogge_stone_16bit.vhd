@@ -1,5 +1,3 @@
--- used ChatGPT to verify my code: minor issues found which I corrected
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
@@ -33,46 +31,46 @@ end generate pre_processing;
 
 buffer_generate_1: g1(0) <= g0(0);
 buffer_propagate_1: p1(0) <= p0(0);
-prefix_computation_and_carry_generation_1: for ii in 1 to 15 generate
-    g1(ii) <= g0(ii) or (p0(ii) and g0(ii-1));
-    p1(ii) <= p0(ii) and p0(ii-1);
+prefix_computation_and_carry_generation_1: for i in 1 to 15 generate
+    g1(i) <= g0(i) or (p0(i) and g0(i-1));
+    p1(i) <= p0(i) and p0(i-1);
 end generate prefix_computation_and_carry_generation_1;
 
 buffer_generate_2: g2(0) <= g1(0); 
 g2(1) <= g1(1);
 buffer_propagate_2: p2(0) <= p1(0); 
 p2(1) <= p1(1);
-prefix_computation_and_carry_generation_2: for iii in 2 to 15 generate
-    g2(iii) <= g1(iii) or (p1(iii) and g1(iii-2));
-    p2(iii) <= p1(iii) and p1(iii-2);
+prefix_computation_and_carry_generation_2: for i in 2 to 15 generate
+    g2(i) <= g1(i) or (p1(i) and g1(i-2));
+    p2(i) <= p1(i) and p1(i-2);
 end generate prefix_computation_and_carry_generation_2;
 
 buffer_generate_propagate_3: for j in 0 to 3 generate
     g3(j) <= g2(j);
     p3(j) <= p2(j);
 end generate buffer_generate_propagate_3;  
-prefix_computation_and_carry_generation_3: for iv in 4 to 15 generate
-    g3(iv) <= g2(iv) or (p2(iv) and g2(iv-4));
-    p3(iv) <= p2(iv) and p2(iv-4);
+prefix_computation_and_carry_generation_3: for i in 4 to 15 generate
+    g3(i) <= g2(i) or (p2(i) and g2(i-4));
+    p3(i) <= p2(i) and p2(i-4);
 end generate prefix_computation_and_carry_generation_3;
 
-buffer_generate_propagate_4: for jj in 0 to 7 generate
-    g4(jj) <= g3(jj);
-    p4(jj) <= p3(jj);
+buffer_generate_propagate_4: for j in 0 to 7 generate
+    g4(j) <= g3(j);
+    p4(j) <= p3(j);
 end generate buffer_generate_propagate_4; 
-prefix_computation_and_carry_generation_4: for v in 8 to 15 generate
-    g4(v) <= g3(v) or (p3(v) and g3(v-8));
-    p4(v) <= p3(v) and p3(v-8);
+prefix_computation_and_carry_generation_4: for i in 8 to 15 generate
+    g4(i) <= g3(i) or (p3(i) and g3(i-8));
+    p4(i) <= p3(i) and p3(i-8);
 end generate prefix_computation_and_carry_generation_4;
 
 carries(0) <= cin;
-carry_generation: for vi in 0 to 14 generate
-    carries(vi + 1) <= g4(vi) or (p4(vi) and cin);
+carry_generation: for i in 0 to 14 generate
+    carries(i + 1) <= g4(i) or (p4(i) and cin);
 end generate carry_generation;
 cout <= g4(15) or (p4(15) and cin);
 
-post_processing: for vii in 0 to 15 generate
-    s(vii) <= p0(vii) xor carries(vii);
+post_processing: for i in 0 to 15 generate
+    s(i) <= p0(i) xor carries(i);
 end generate post_processing;
 
 end Behavioral;

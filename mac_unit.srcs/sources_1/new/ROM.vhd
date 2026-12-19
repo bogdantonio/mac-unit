@@ -95,23 +95,15 @@ begin
     return contents;
 end function;
 
-constant rom_mem: mem := init_rom;
+constant rom_m: mem := init_rom;
 
 begin
 
 process(clk)
-    variable addr_index : natural;
 begin
     if rising_edge (clk) then
-        addr_index := TO_INTEGER(unsigned(rc_addr));
-        
-        if addr_index < n then
-            row_data <= rom_mem(addr_index);
-            col_data <= rom_mem(n + addr_index);
-        else
-            row_data <= (others => '0');
-            col_data <= (others => '0');
-        end if;
+        row_data <= rom_m(TO_INTEGER(unsigned(rc_addr)));
+        col_data <= rom_m(n + TO_INTEGER(unsigned(rc_addr)));
     end if;
 end process;
 

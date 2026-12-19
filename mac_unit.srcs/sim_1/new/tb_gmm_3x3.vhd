@@ -41,7 +41,7 @@ clk <= not clk after T;
 
 start <= '0', '1' after 2*T, '0' after 4*T;
 
-uut: GMM generic map (n => 3, test_case => INVERSE_CASE)
+uut: GMM generic map (n => 3, test_case => SIMPLE_CASE)
     port map (clk => clk, start => start, done => done, 
     out_row => out_row, out_col => out_col, mac_result => mac_result);
 

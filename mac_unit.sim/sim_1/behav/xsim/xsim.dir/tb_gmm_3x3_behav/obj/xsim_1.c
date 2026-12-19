@@ -623,8 +623,8 @@ const int NumRelocateId= 563;
 void relocate(char *dp)
 {
 	iki_relocate(dp, "xsim.dir/tb_gmm_3x3_behav/xsim.reloc",  (void **)funcTab, 563);
-	iki_vhdl_file_variable_register(dp + 5646952);
-	iki_vhdl_file_variable_register(dp + 5647008);
+	iki_vhdl_file_variable_register(dp + 5645224);
+	iki_vhdl_file_variable_register(dp + 5645280);
 
 
 	/*Populate the transaction function pointer field in the whole net structure */

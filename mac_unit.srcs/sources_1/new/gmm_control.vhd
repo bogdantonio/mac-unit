@@ -9,7 +9,7 @@ entity gmm_control is
     port ( 
         clk : in std_logic;
         start : in std_logic;
-        transfer : out std_logic;
+        op_shift : out std_logic;
         mac_start : out std_logic;
         done : out std_logic;
         en : out std_logic_vector(n-1 downto 0);
@@ -64,7 +64,7 @@ begin
     load_sig <= (others => '0');
     read <= (others => '0');
     inc <= (others => '0');
-    transfer <= '0';
+    op_shift <= '0';
     mac_start <= '0';
     done <= '0';
     
@@ -72,8 +72,7 @@ begin
         when IDLE =>
             if start = '1' then
                 next_state <= READ_ROM; 
-            end if;
-            
+            end if;      
         when READ_ROM =>
             rc_addr <= std_logic_vector(TO_UNSIGNED(load_index, log2(n)));  
  
@@ -82,7 +81,7 @@ begin
             load_sig(load_index) <= '1';
 
             if load_index = n-1 then
-                mac_start <= '1';
+                mac_start <= '1'; -- start mac matrix when all the banks are filled
                 next_state <= MAC_MUL;
             else
                 next_state <= READ_ROM;
@@ -97,7 +96,7 @@ begin
             
             next_state <= MAC_ADD;
         when MAC_ADD =>
-            transfer <= '1';
+            op_shift <= '1';
             
             if step_count = 3*n-2 then
                 next_state <= IDLE;

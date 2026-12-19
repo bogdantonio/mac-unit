@@ -19,7 +19,6 @@ entity gmm_data_path is
         op_shift: in std_logic;
         mac_start: in std_logic;
         rc_addr: in std_logic_vector(log2(n)-1 downto 0);
-    
         out_row    : in  std_logic_vector(log2(n)-1 downto 0);
         out_col    : in  std_logic_vector(log2(n)-1 downto 0);
         mac_result : out std_logic_vector(63 downto 0)
@@ -38,7 +37,7 @@ component ROM is
         rc_addr : in STD_LOGIC_VECTOR (log2(n)-1 downto 0); -- row/column address
         row_data : out STD_LOGIC_VECTOR (32*n-1 downto 0);
         col_data : out STD_LOGIC_VECTOR (32*n-1 downto 0)
-           );
+        );
 end component;
 
 signal row, col: std_logic_vector(32*n-1 downto 0);
@@ -60,7 +59,7 @@ component bank is
            en : in STD_LOGIC;
            load: in std_logic;
            read: in std_logic;
-           op_addr : in STD_LOGIC_VECTOR (log2(n)-1 downto 0); -- operator address
+           op_addr : in STD_LOGIC_VECTOR (log2(n)-1 downto 0);
            rc_data : in STD_LOGIC_VECTOR (32*n-1 downto 0);
            rc_op : out STD_LOGIC_VECTOR (31 downto 0));
 end component;
@@ -81,7 +80,7 @@ component MAC is
            result : out STD_LOGIC_VECTOR (63 downto 0));
 end component;
 
--- hold the 64-bit outputs of all the MACs
+-- matrix that holds the 64-bit outputs of all the MACs
 type mac_matrix is array (n-1 downto 0, n-1 downto 0) of std_logic_vector(63 downto 0);
 signal mac_out: mac_matrix;
 
@@ -147,7 +146,7 @@ mac_outer: for i in 0 to n-1 generate
     end generate mac_inner;
 end generate mac_outer;
 
--- mac output query
+-- mac output query process
 process(out_row, out_col, mac_out)
     variable row_index : natural;
     variable col_index : natural;
